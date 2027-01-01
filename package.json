@@ -2,7 +2,7 @@
   "private": true,
   "name": "verify-16k-page-align-github-action",
   "version": "0.1.0",
-  "description": "GitHub Action to run verify-16k-page-align on APK/AAB/APEX files and fail if not 16KB aligned",
+  "description": "GitHub Action that checks APK/AAB/APEX files for 16 KB page size support and fails if they are not compatible",
   "main": "build/run/index.js",
   "repository": {
     "type": "git",
@@ -15,7 +15,8 @@
   "homepage": "https://github.com/hotbrainstech/verify-16k-page-align-github-action#readme",
   "scripts": {
     "test": "jest",
-    "lint": "eslint .",
+    "typecheck": "tsc",
+    "lint": "eslint . --ext .js,.ts",
     "build": "node ncc.js",
     "clean": "git clean -xdf ./build"
   },
@@ -55,5 +56,12 @@
     "prettier": "^3.5.1",
     "ts-jest": "^29.2.5",
     "typescript": "^5.7.3"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/src"
+    ]
   }
 }
