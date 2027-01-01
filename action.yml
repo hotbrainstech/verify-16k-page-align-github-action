@@ -2,7 +2,7 @@
 name: Verify 16k page alignment
 author: HotBrains
 description: |-
-  Verifies that native libraries inside an Android APK/AAB/APEX are 16KB page aligned.
+  Verifies that native libraries inside an Android APK/AAB/APEX support 16 KB memory pages.
 runs:
   using: node20
   main: build/run/index.js
@@ -16,6 +16,14 @@ inputs:
       Set to 'true' to include x86_64 (equivalent to passing `x86` to the CLI).
     required: false
     default: 'false'
+  relro:
+    description: |-
+      How to treat a GNU_RELRO segment that is not 16 KB compatible: 'error', 'warn' or 'off'.
+    required: false
+    default: 'warn'
+outputs:
+  passed:
+    description: "'true' if verification passed, 'false' if it failed."
 branding:
   icon: "check-circle"
   color: "green"
